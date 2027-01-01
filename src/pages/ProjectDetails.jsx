@@ -5,7 +5,7 @@ import {
   ShieldCheck, AlertCircle, Database,
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import projects from "../data/projects";
+import { usePortfolio } from "../cms/PortfolioContext";
 import SEO from "../components/SEO";
 
 const SITE_URL = "https://indaobanyi.vercel.app";
@@ -65,6 +65,7 @@ function ExternalAction({ href, children, primary = false }) {
 }
 
 function ProjectDetails() {
+  const { projects } = usePortfolio();
   const { id } = useParams();
   const reduceMotion = useReducedMotion();
   const projectIndex = projects.findIndex((item) => item.id === id);
