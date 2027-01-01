@@ -68,6 +68,13 @@ create policy "admins log history" on public.portfolio_revisions
   for insert to authenticated
   with check (editor_id = (select auth.uid()) and exists (select 1 from public.portfolio_admins a where a.user_id = (select auth.uid())));
 
+-- Defense in depth: Supabase may grant default table access to anon/authenticated.
+-- Remove it before granting only the intended Data API operations.
+revoke all privileges on public.portfolio_admins,
+  public.portfolio_drafts, public.portfolio_revisions, public.portfolio_public
+from public, anon, authenticated;
+revoke all on sequence public.portfolio_revisions_id_seq from public, anon;
+
 grant usage on schema public to anon, authenticated;
 grant select on public.portfolio_public to anon, authenticated;
 grant insert, update, delete on public.portfolio_public to authenticated;
