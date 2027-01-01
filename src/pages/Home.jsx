@@ -7,6 +7,7 @@ import Experience from "../components/Experience";
 import Certifications from "../components/Certifications";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import { EditableSection, Announcement } from "../cms/EditableSection";
 
 function Home() {
   return (
@@ -26,25 +27,26 @@ function Home() {
       <main id="main-content" tabIndex={-1}>
 
         {/* Hero */}
-        <Hero />
+        <EditableSection id="hero"><Hero /></EditableSection>
+        <Announcement />
 
         {/* About */}
-        <About />
+        <EditableSection id="about"><About /></EditableSection>
 
         {/* Skills */}
-        <Skills />
+        <EditableSection id="skills"><Skills /></EditableSection>
 
         {/* Projects */}
         <Projects />
 
         {/* Experience */}
-        <Experience />
+        <EditableSection id="experience"><Experience /></EditableSection>
 
         {/* Certifications */}
-        <Certifications />
+        <EditableSection id="certifications"><Certifications /></EditableSection>
 
         {/* Contact */}
-        <Contact />
+        <EditableSection id="contact"><Contact /></EditableSection>
 
       </main>
 
