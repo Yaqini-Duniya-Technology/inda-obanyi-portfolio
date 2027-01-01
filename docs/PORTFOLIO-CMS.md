@@ -4,15 +4,15 @@ The dashboard is implemented at **`/admin`** in the React/Vite portfolio. It man
 
 ## Current rollout status
 
-The interface, public data integration and secure schema have been committed. **It is not connected to a live Supabase project until you configure a dedicated project**. Existing unrelated Supabase projects were not modified.
+The interface, public data integration and secure schema have been committed. **A dedicated Supabase project named Portfolio CMS has been created and connected through its browser-safe publishable key.** Existing unrelated Supabase projects were not modified. Owner authentication and deployed-site verification remain outstanding.
 
 The public portfolio keeps all eight pre-existing source-controlled project case studies as a fallback until the CMS is configured. CMS entries override only what has been published.
 
-## 1. Create a dedicated Supabase project
+## 1. Verify the dedicated Supabase project
 
-Use a project you explicitly designate for the portfolio. Do **not** repurpose the Teachers Handbook, CivicLens, FloodGuard or other app database by accident.
+The dedicated project is **Portfolio CMS** (`mwuidtoipgjoxxournfv`). The database migration has already been applied. Do **not** repurpose the Teachers Handbook, CivicLens, FloodGuard or another app database.
 
-In that project, open SQL Editor and execute [`supabase/portfolio-cms.sql`](../supabase/portfolio-cms.sql). This creates:
+The applied [`supabase/portfolio-cms.sql`](../supabase/portfolio-cms.sql) created:
 
 - `portfolio_public` — published content, anonymous read allowed
 - `portfolio_drafts` — administrator-only editable drafts
@@ -47,14 +47,14 @@ Verify the resulting administrator membership. Never paste passwords, refresh to
 
 ## 3. Configure your Vercel deployment
 
-In Vercel Project → Settings → Environment Variables, add:
+The source currently contains the browser-safe Supabase URL and publishable key as fallback values. You **may optionally override** them in Vercel Project → Settings → Environment Variables with:
 
 - `VITE_SUPABASE_URL` = dedicated Supabase project URL
 - `VITE_SUPABASE_PUBLISHABLE_KEY` = project's **publishable** key (or legacy anon key if necessary)
 
 Do **not** use `service_role`, `sb_secret_*`, a database password or other privileged credential as a `VITE_` variable. Any `VITE_` value is visible in the browser bundle.
 
-Redeploy the site after setting the variables. The static site's fallback works even if the variables are missing, but `/admin` will show “CMS connection not configured” until they are supplied.
+After GitHub builds succeed, verify the latest Vercel deployment is Ready. A Supabase publishable key is deliberately safe for public browser code; **never substitute a service-role or secret key**. If the project's publishable key is rotated, update the fallback or Vercel environment variable and redeploy.
 
 ## 4. Edit from your phone
 
@@ -86,8 +86,8 @@ For portfolio projects, both the homepage showcase and individual case-study pag
 
 ## Verification checklist
 
-- [ ] Supabase dedicated project selected and healthy.
-- [ ] Migration applied; all four tables have RLS enabled.
+- [x] Supabase dedicated project created and healthy.
+- [x] Migration applied; all four tables have RLS enabled.
 - [ ] Verified owner account explicitly added to `portfolio_admins`.
 - [ ] Vercel publishable credentials set; latest deployment is Ready.
 - [ ] `/admin` refuses an unknown/unapproved account.
