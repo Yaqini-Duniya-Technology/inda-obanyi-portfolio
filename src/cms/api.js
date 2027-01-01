@@ -37,6 +37,7 @@ export async function logIn(email, password) {
 }
 export async function logOut() {
   try { if (session?.access_token) await request("/auth/v1/logout", { method: "POST", token: session.access_token }); }
+  catch { /* local sign-out must still succeed when offline */ }
   finally { store(null); }
 }
 export async function authToken() {
