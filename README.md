@@ -4,6 +4,16 @@
 
 A React/Vite portfolio presenting applied machine learning, autonomous-system prototypes and full-stack software engineering with evidence-aware project case studies. Developed by Inda Obanyi, founder of [Yaqini & Duniya Technology](https://github.com/Yaqini-Duniya-Technology).
 
+## Mobile content management (CMS)
+
+The portfolio now includes a private content editor at **`/admin`**, intended for Android and desktop browsers. It supports project and page-section edits, draft/publish workflows, image uploads, revision recovery and live published-data overrides while preserving the original source-controlled content.
+
+**Deployment status:** The CMS source code and RLS-protected SQL schema are committed. A dedicated Supabase project, approved administrator account and Vercel publishable configuration are required before live editing is enabled. The public portfolio works without this connection.
+
+- [CMS setup and owner instructions](docs/PORTFOLIO-CMS.md)
+- [Security policies and database schema](supabase/portfolio-cms.sql)
+- [Administrator interface](src/pages/Admin.jsx)
+
 ## Featured engineering evidence
 
 | Project | Repository | Architecture and tests | Current evidence |
