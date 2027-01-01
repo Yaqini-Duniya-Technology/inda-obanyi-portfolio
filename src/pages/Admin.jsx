@@ -43,6 +43,7 @@ export default function Admin() {
   const [selected, setSelected] = useState("project:fraudguard-ai");
   const [form, setForm] = useState({});
   const [rawMode, setRawMode] = useState(false);
+  const [preview, setPreview] = useState(false);
   const [rawJson, setRawJson] = useState("");
   const [revisions, setRevisions] = useState([]);
   const [newId, setNewId] = useState("");
@@ -74,6 +75,7 @@ export default function Admin() {
     setForm(value);
     setRawJson(JSON.stringify(value, null, 2));
     setRawMode(false);
+    setPreview(false);
     if (user) readRevisions(selected).then(setRevisions).catch(() => setRevisions([]));
   }, [selected, drafts, publishedProjects, user]);
   function edit(name, value) { setForm(old => ({ ...old, [name]: value })); }
@@ -168,8 +170,17 @@ export default function Admin() {
             <button disabled={busy} className={buttonClass + " bg-white text-black disabled:opacity-50"} onClick={() => perform(async () => saveDraft(selected, payload(), user.id), "Private draft saved.")}>Save draft</button>
             <button disabled={busy} className={buttonClass + " bg-cyan-400 text-black disabled:opacity-50"} onClick={() => perform(async () => { const content = payload(); await saveDraft(selected, content, user.id); await publish(selected, content, user.id); }, "Published successfully. The public site will use the new content.")}>Publish</button>
             <button disabled={busy} className={buttonClass + " border border-white/30 text-white disabled:opacity-50"} onClick={() => perform(async () => unpublish(selected, user.id), "Unpublished. Default portfolio content may reappear for built-in entries.")}>Unpublish</button>
-            <button className={buttonClass + " border border-white/30"} onClick={() => { try { const text = JSON.stringify(payload(), null, 2); const tab = window.open("", "_blank"); if (tab) { tab.document.body.innerHTML = ""; const pre = tab.document.createElement("pre"); pre.textContent = text; tab.document.body.appendChild(pre); } else { navigator.clipboard?.writeText(text); setMessage("Preview copied to clipboard."); } } catch(e) { setError(e.message); } }}>Preview JSON</button>
+            <button className={buttonClass + " border border-white/30"} onClick={() => { try { setForm(payload()); setRawMode(false); setPreview(v => !v); setError(""); } catch(e) { setError(e.message); } }}>{preview ? "Close preview" : "Preview draft"}</button>
           </div>
+          {preview && <div className="rounded-2xl border border-cyan-400/40 bg-black p-5" aria-label="Private unpublished preview">
+            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-cyan-300">Draft preview — not yet public</p>
+            {form.image && <img alt={form.title || "Draft illustration"} src={form.image} className="mb-5 max-h-72 w-full rounded-xl object-cover"/>}
+            <p className="text-sm uppercase tracking-widest text-cyan-400">{form.category || form.subtitle || ""}</p>
+            <h3 className="mt-2 text-2xl font-bold">{form.title || "Untitled draft"}</h3>
+            {isProject && <p className="mt-2 text-sm text-cyan-200">{form.developmentStatus || form.status}</p>}
+            <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-gray-200">{isProject ? (form.shortDescription || form.description) : form.body}</p>
+            {isProject && <p className="mt-4 text-xs text-gray-400">Full case-study metrics and links remain available in the published project view.</p>}
+          </div>}
           <div className="space-y-3 border-t border-white/15 pt-5"><h3 className="font-semibold">Recent revisions</h3>{revisions.length === 0 && <p className="text-sm text-gray-400">No recorded revisions yet.</p>}{revisions.map(revision => <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 p-3" key={revision.id}><span className="text-sm text-gray-300">{revision.event} · {new Date(revision.created_at).toLocaleString()}</span><button className={buttonClass + " border border-white/25"} onClick={() => { if (revision.content?.unpublished) return; setForm(revision.content); setRawJson(JSON.stringify(revision.content, null, 2)); setRawMode(false); setMessage("Earlier version loaded into editor. Save and publish to restore it."); }}>Load version</button></div>)}</div>
         </section>
       </div>}
