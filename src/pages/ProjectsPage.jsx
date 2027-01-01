@@ -8,10 +8,11 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import projects from "../data/projects";
+import { usePortfolio } from "../cms/PortfolioContext";
 import ProjectCard from "../components/ProjectCard";
 
 function ProjectsPage() {
+  const { projects } = usePortfolio();
   const featuredProject =
     projects.find((project) => project.id === "fraudguard-ai") ||
     projects.find((project) => project.featured !== false);
