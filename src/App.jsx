@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import WhatsAppButton from "./components/WhatsAppButton";
+import { PortfolioProvider } from "./cms/PortfolioContext";
 
 /* ============================================================
    LAZY-LOADED PAGES
@@ -12,6 +13,7 @@ const Home = lazy(() => import("./pages/Home"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Admin = lazy(() => import("./pages/Admin"));
 
 /* ============================================================
    PAGE LOADING FALLBACK
@@ -45,9 +47,11 @@ function PageLoader() {
 function App() {
   return (
     <BrowserRouter>
+      <PortfolioProvider>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-3 focus:font-semibold focus:text-black">Skip to main content</a>
       <Suspense fallback={<PageLoader />}>
         <Routes>
+          <Route path="/admin" element={<Admin />} />
           {/* HOME */}
           <Route path="/" element={<Home />} />
 
@@ -68,6 +72,7 @@ function App() {
 
       {/* FLOATING WHATSAPP BUTTON */}
       <WhatsAppButton />
+      </PortfolioProvider>
     </BrowserRouter>
   );
 }
