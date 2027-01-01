@@ -19,7 +19,7 @@ export function EditableSection({ id, children }) {
     <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
       <div className="space-y-5">
         {item.subtitle && <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">{item.subtitle}</p>}
-        <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{item.title || id}</h2>
+        {id === "hero" ? <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{item.title || id}</h1> : <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">{item.title || id}</h2>}
         <p className="max-w-2xl whitespace-pre-wrap text-base leading-8 text-gray-200">{item.body}</p>
         {href && item.buttonText && <a href={href} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
           className="inline-flex rounded-full bg-cyan-400 px-6 py-3 font-semibold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400">{item.buttonText}</a>}
