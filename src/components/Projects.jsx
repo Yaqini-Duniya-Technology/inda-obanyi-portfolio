@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import projects from "../data/projects";
+import { usePortfolio } from "../cms/PortfolioContext";
 import ProjectCard from "./ProjectCard";
 
 function isValidExternalLink(value) {
@@ -39,6 +39,7 @@ function isValidExternalLink(value) {
 }
 
 function Projects() {
+  const { projects } = usePortfolio();
   const reduceMotion = useReducedMotion();
 
   const fraudGuard = projects.find(
