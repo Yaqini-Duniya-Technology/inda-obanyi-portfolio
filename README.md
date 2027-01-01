@@ -8,7 +8,7 @@ A React/Vite portfolio presenting applied machine learning, autonomous-system pr
 
 The portfolio now includes a private content editor at **`/admin`**, intended for Android and desktop browsers. It supports project and page-section edits, draft/publish workflows, image uploads, revision recovery and live published-data overrides while preserving the original source-controlled content.
 
-**Deployment status:** The CMS source code and RLS-protected SQL schema are committed. A dedicated Supabase project, approved administrator account and Vercel publishable configuration are required before live editing is enabled. The public portfolio works without this connection.
+**Deployment status:** The CMS source code and RLS-protected SQL schema are committed. The dedicated Supabase project and publishable-only connection are configured in source. Live editing requires a verified Auth user approved in `portfolio_admins` and a successful Vercel deployment. The public portfolio works without this connection.
 
 - [CMS setup and owner instructions](docs/PORTFOLIO-CMS.md)
 - [Security policies and database schema](supabase/portfolio-cms.sql)
