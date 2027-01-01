@@ -1,7 +1,7 @@
 // Supabase REST + Auth client without service-role credentials or build dependencies.
 // Public reads are safe under RLS. Authenticated writes require admin membership.
-const base = (import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "";
+const base = (import.meta.env.VITE_SUPABASE_URL || "https://mwuidtoipgjoxxournfv.supabase.co").replace(/\/$/, "");
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_wm_vh_Z7luHTp7tdIA-dVg__WEPFXe8";
 export const cmsConfigured = Boolean(base && key);
 const storageKey = "indaverse-portfolio-cms-session";
 let session = null;
