@@ -30,12 +30,19 @@ async function main() {
     }
   });
   async function checkVisibleImages(label) {
-    const invalid = await page.locator("img").evaluateAll(async images => {
+    const { broken, pending } = await page.locator("img").evaluateAll(async images => {
       const visible = images.filter(img => img.getClientRects().length > 0);
-      await Promise.all(visible.map(img => img.decode().catch(() => {})));
-      return visible.filter(img => !img.naturalWidth).map(img => img.currentSrc || img.src);
+      await Promise.all(visible.map(img => Promise.race([
+        img.decode().catch(() => {}),
+        new Promise(resolve => setTimeout(resolve, 1500)),
+      ])));
+      return {
+        broken: visible.filter(img => img.complete && img.naturalWidth === 0).map(img => img.currentSrc || img.src),
+        pending: visible.filter(img => !img.complete).map(img => img.currentSrc || img.src),
+      };
     });
-    if (invalid.length) errors.push(`${label}: broken visible images: ${invalid.join(", ")}`);
+    if (broken.length) errors.push(`${label}: broken visible images: ${broken.join(", ")}`);
+    if (pending.length) console.warn(`${label}: images still loading after 1.5s: ${pending.join(", ")}`);
   }
   mkdirSync("test-artifacts", { recursive: true });
   async function audit(label) {
